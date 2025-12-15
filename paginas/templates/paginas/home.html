@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuvicaHome</title>
+    <link rel="stylesheet" href="{% static 'css/ruvica_base.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="left-group">
+        <div class="icon-home">
+            <img src="{% static 'images/iconhome.svg' %}" width="40" height="40" alt="Home">
+        </div>
+        <div class="ruvicalogo">
+            <img src="{% static 'images/logoruvica.svg' %}" width="202" height="59" alt="Ruvica">
+        </div>
+    </div>
+
+    <div class="right-group">
+        <div class="modulos-text">Módulos</div>
+        <div class="trianglemodulos"></div>
+    </div>
+</header>
+
+<!-- Renderizar todas las secciones apiladas -->
+{% for seccion in secciones %}
+<div class="seccion-wrapper" data-alineacion="{{ seccion.alineacion }}">
+    <div class="triangulo-wrapper">
+        <div class="triangulo-plantilla" style="background: {{ seccion.color_triangulo }};"></div>
+
+        <div class="contenedor-flex {% if seccion.alineacion == 'derecha' %}flex-reverse{% endif %}">
+            
+            <!-- Contenedor relativo para posicionar todo -->
+            <div class="posicion-relativa">
+                <!-- Contenido -->
+                <div class="rectangulo-blanco">
+                    <div class="contenido" style="padding-right: {{ seccion.padding_derecho_contenido }}px;">
+                        <div class="titulo">{{ seccion.titulo }}</div>
+                        <div class="linea-divisoria" style="background-color: {{ seccion.color_boton }};"></div>
+                        
+                        <div class="descripcion">
+                            {% if seccion.tiene_leer_mas %}
+                                {{ seccion.descripcion|slice:":"|add:seccion.max_caracteres_descripcion }}...
+                                <a href="{{ seccion.get_url_detalle }}" class="leer-mas">leer más</a>
+                            {% else %}
+                                {{ seccion.descripcion }}
+                            {% endif %}
+                        </div>
+
+                        <!-- Botón de acción -->
+                        {% if seccion.mostrar_boton %}
+                        <div class="contenedor-boton">
+                            <a href="{{ seccion.get_url_detalle }}" 
+                               class="boton-accion" 
+                               style="background-color: {{ seccion.color_boton }};">
+                                {{ seccion.texto_boton }}
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Media: Imagen o Iframe (independiente, posicionada absolutamente) -->
+                {% if seccion.tipo_media == 'imagen' and seccion.imagen %}
+                    <div class="media-container-independiente" 
+                         data-alineacion="{{ seccion.alineacion }}"
+                         style="
+                            {% if seccion.alineacion == 'izquierda' %}
+                                left: calc(1250px + {{ seccion.offset_horizontal_media }}px);
+                            {% else %}
+                                right: calc(1250px + {{ seccion.offset_horizontal_media }}px);
+                            {% endif %}
+                            top: {{ seccion.offset_vertical_media }}px;
+                         ">
+                        <img src="{{ seccion.imagen.url }}" 
+                             alt="{{ seccion.titulo }}" 
+                             class="seccion-imagen"
+                             style="width: {{ seccion.ancho_media }}px; height: {{ seccion.alto_media }}px; object-fit: cover;">
+                    </div>
+                {% elif seccion.tipo_media == 'iframe' and seccion.iframe_codigo %}
+                    <div class="media-container-independiente" 
+                         data-alineacion="{{ seccion.alineacion }}"
+                         style="
+                            {% if seccion.alineacion == 'izquierda' %}
+                                left: calc(1250px + {{ seccion.offset_horizontal_media }}px);
+                            {% else %}
+                                right: calc(1250px + {{ seccion.offset_horizontal_media }}px);
+                            {% endif %}
+                            top: {{ seccion.offset_vertical_media }}px;
+                         ">
+                        {% if '<iframe' in seccion.iframe_codigo %}
+                            {{ seccion.iframe_codigo|safe }}
+                        {% else %}
+                            <iframe src="{{ seccion.iframe_codigo }}" 
+                                    style="border:0; width: {{ seccion.ancho_media }}px; height: {{ seccion.alto_media }}px;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="no-content">
+    <p>No hay secciones disponibles aún.</p>
+    <p style="margin-top: 10px;">
+        Ve al <a href="/admin/" style="color: #5F1F15; text-decoration: underline;">panel de administración</a> 
+        para crear tu primera sección.
+    </p>
+</div>
+{% endfor %}
+
+<script src="{% static 'js/ruvica_dynamic.js' %}"></script>
+
+</body>
+</html>

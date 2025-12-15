@@ -1,0 +1,276 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #ffffff;
+}
+
+header {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    box-shadow: 0 4px 4px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 1000;
+}
+
+.left-group {
+    display: flex;
+    align-items: center;
+}
+
+.icon-home {
+    width: 40px;
+    height: 40px;
+    margin-left: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ruvicalogo {
+    height: 59px;
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.right-group {
+    display: flex;
+    align-items: center;
+    margin-right: 45px;
+    gap: 12px;
+}
+
+.modulos-text {
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.trianglemodulos {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 24px solid #5F1F15;
+}
+
+/* Estilos para cada sección */
+.seccion-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.triangulo-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    box-sizing: border-box;
+}
+
+.triangulo-plantilla {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: height 0.3s ease;
+}
+
+/* Alineación izquierda (por defecto) */
+[data-alineacion="izquierda"] .triangulo-plantilla {
+    clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+}
+
+/* Alineación derecha (invertido) */
+[data-alineacion="derecha"] .triangulo-plantilla {
+    clip-path: polygon(0% 0%, 0% 100%, 100% 50%);
+}
+
+.contenedor-flex {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    z-index: 10;
+}
+
+/* Media container INDEPENDIENTE - posicionado de forma absoluta */
+.media-container-independiente {
+    position: absolute;
+    z-index: 20;
+}
+
+.media-container-independiente iframe {
+    border: none;
+    display: block;
+}
+
+.media-container-independiente img.seccion-imagen {
+    display: block;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Rectángulo blanco de contenido - POSICIÓN FIJA */
+.rectangulo-blanco {
+    position: relative;
+    width: 1250px;
+    min-height: 600px;
+    background: white;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: min-height 0.3s ease;
+    margin-top: 0;
+}
+
+[data-alineacion="izquierda"] .rectangulo-blanco {
+    margin-left: 75px;
+    margin-right: auto;
+}
+
+[data-alineacion="derecha"] .rectangulo-blanco {
+    margin-right: 75px;
+    margin-left: auto;
+}
+
+.contenido {
+    padding: 60px;
+    padding-left: 100px;
+    padding-top: 90px;
+    padding-bottom: 60px;
+    text-align: left;
+    /* padding-right se define inline desde el template */
+}
+
+.titulo {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.3;
+    padding-top: 90px;
+    padding-bottom: 40px;
+}
+
+.linea-divisoria {
+    width: 100%;
+    height: 2px;
+    margin-bottom: 30px;
+}
+
+.descripcion {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.leer-mas {
+    color: #5c6fea;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.leer-mas:hover {
+    color: #4a5ad8;
+}
+
+/* Botón de acción */
+.contenedor-boton {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+
+.boton-accion {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    padding: 15px 40px;
+    border-radius: 0;
+}
+
+.boton-accion:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(95, 31, 21, 0.3);
+}
+
+.boton-accion:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(95, 31, 21, 0.3);
+}
+
+/* Sin contenido */
+.no-content {
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 20px;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .rectangulo-blanco {
+        width: 90%;
+    }
+    
+    .media-container-independiente {
+        position: relative !important;
+        right: auto !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .triangulo-wrapper {
+        padding: 20px;
+    }
+    
+    .rectangulo-blanco {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        margin: 20px auto;
+        width: 90%;
+    }
+    
+    .contenido {
+        padding: 40px 20px !important;
+    }
+    
+    .media-container-independiente {
+        position: relative !important;
+        right: auto !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 20px auto;
+    }
+    
+    .media-container-independiente iframe,
+    .media-container-independiente img.seccion-imagen {
+        max-width: 100%;
+        width: 100% !important;
+        height: auto !important;
+    }
+}

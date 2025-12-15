@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pagina.titulo }} - RuvicaHome</title>
+    <link rel="stylesheet" href="{% static 'css/ruvica_base.css' %}">
+    <style>
+        .detalle-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 60px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .detalle-titulo {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .detalle-linea {
+            width: 100%;
+            height: 3px;
+            background-color: #5F1F15;
+            margin-bottom: 40px;
+        }
+        .detalle-contenido {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+        .detalle-vacio {
+            text-align: center;
+            padding: 100px 20px;
+            color: #999;
+        }
+        .btn-volver {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            background-color: #5F1F15;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-volver:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(95, 31, 21, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="left-group">
+        <a href="{% url 'paginas:home' %}" style="display: flex; align-items: center; text-decoration: none;">
+            <div class="icon-home">
+                <img src="{% static 'images/iconhome.svg' %}" width="40" height="40" alt="Home">
+            </div>
+            <div class="ruvicalogo">
+                <img src="{% static 'images/logoruvica.svg' %}" width="202" height="59" alt="Ruvica">
+            </div>
+        </a>
+    </div>
+
+    <div class="right-group">
+        <div class="modulos-text">Módulos</div>
+        <div class="trianglemodulos"></div>
+    </div>
+</header>
+
+<div class="detalle-container">
+    <div class="detalle-titulo">{{ pagina.titulo }}</div>
+    <div class="detalle-linea"></div>
+    
+    {% if pagina.contenido %}
+        <div class="detalle-contenido">{{ pagina.contenido }}</div>
+    {% else %}
+        <div class="detalle-vacio">
+            <p style="font-size: 24px; margin-bottom: 20px;">📝 Contenido en desarrollo</p>
+            <p style="font-size: 18px;">Esta página está disponible para agregar contenido desde el panel de administración.</p>
+        </div>
+    {% endif %}
+    
+    <a href="{% url 'paginas:home' %}" class="btn-volver">← Volver al inicio</a>
+</div>
+
+</body>
+</html>
